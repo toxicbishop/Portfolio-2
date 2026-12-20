@@ -34,8 +34,11 @@ function MainPage() {
       window.history.scrollRestoration = "manual";
     }
 
-    if (pathname && pathname !== "/") {
-      const sectionId = pathname.substring(1);
+    const hash = window.location.hash ? window.location.hash.substring(1) : "";
+    const sectionId =
+      hash || (pathname && pathname !== "/" ? pathname.substring(1) : "");
+
+    if (sectionId) {
       const element = document.getElementById(sectionId);
       if (element) {
         setTimeout(() => {

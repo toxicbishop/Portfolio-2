@@ -15,6 +15,7 @@ import {
 } from "./ui/dialog";
 import { Button } from "./ui/button";
 import { useState } from "react";
+import { withBasePath } from "@/lib/utils";
 import { AnimatePresence } from "framer-motion";
 
 const SlideShow = ({ images }: { images: string[] }) => {
@@ -41,7 +42,7 @@ const SlideShow = ({ images }: { images: string[] }) => {
                 onMouseLeave={() => setHovering(false)}
               >
                 <Image
-                  src={image}
+                  src={withBasePath(image)}
                   alt="screenshot"
                   width={1000}
                   height={1000}
@@ -68,7 +69,7 @@ const SlideShow = ({ images }: { images: string[] }) => {
                   </DialogDescription>
                 </DialogHeader>
                 <Image
-                  src={image}
+                  src={withBasePath(image)}
                   alt="screenshot"
                   width={1000}
                   height={1000}

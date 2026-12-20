@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 const Spline = React.lazy(() => import("@splinetool/react-spline"));
 import { Skill, SkillNames, SKILLS } from "@/data/constants";
-import { sleep } from "@/lib/utils";
+import { sleep, withBasePath } from "@/lib/utils";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { usePreloader } from "./preloader";
 import { useTheme } from "next-themes";
@@ -431,8 +431,9 @@ const AnimatedBackground = () => {
 
   // Reveal keyboard on load/route change
   useEffect(() => {
-    const path = activeSection === "hero" ? "/" : `/${activeSection}`;
-    window.history.replaceState(null, "", path);
+    const hash = activeSection === "hero" ? "" : `#${activeSection}`;
+    const nextUrl = `${withBasePath("/")}${hash}`;
+    window.history.replaceState(null, "", nextUrl);
 
     if (!splineApp || isLoading || keyboardRevealed) return;
     updateKeyboardTransform();
@@ -447,7 +448,7 @@ const AnimatedBackground = () => {
           setSplineApp(app);
           bypassLoading();
         }}
-        scene="/assets/skills-keyboard.spline"
+        scene={withBasePath("/assets/skills-keyboard.spline")}
       />
     </Suspense>
   );

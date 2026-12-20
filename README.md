@@ -95,11 +95,15 @@ Welcome to the repository for my personal portfolio website! This is where I sho
 
 ## Deployment
 
-This site is deployed on Vercel. For your own deployment, follow these steps:
+This site is deployed on GitHub Pages via GitHub Actions (`.github/workflows/pages.yml`).
 
-1. Push your code to a GitHub repository.
-2. Connect your repository to Vercel.
-3. Vercel will handle the deployment process.
+To deploy your own fork:
+
+1. Push your code to the `master` (or `main`) branch on GitHub.
+2. In your repository settings, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. The workflow builds the static Next.js export (`out/`) and deploys it automatically.
+
+Live URL: https://toxicbishop.github.io/Portfolio-2/
 
 ## Contributing
 

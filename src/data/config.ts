@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/utils";
+
 const config = {
   title: "Pranav | Student",
   description: {
@@ -22,7 +24,7 @@ const config = {
   ],
   author: "Pranav Arun",
   email: "pranavarun19@gmail.com",
-  site: "https://pranav-portfolio.vercel.app",
+  site: "https://toxicbishop.github.io/Portfolio-2",
 
   // for github stars button
   githubUsername: "toxicbishop",
@@ -37,7 +39,7 @@ const config = {
     instagram: "https://www.instagram.com/toxicbishop_/",
     facebook: "#",
     github: "https://github.com/toxicbishop",
-    resume: "/assets/resume.pdf",
+    resume: withBasePath("/assets/resume.pdf"),
   },
 };
 export { config };

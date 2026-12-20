@@ -15,7 +15,7 @@ import Link from "next/link";
 
 import SmoothScroll from "../smooth-scroll";
 import projects, { Project } from "@/data/projects";
-import { cn } from "@/lib/utils";
+import { cn, withBasePath } from "@/lib/utils";
 import { SectionHeader } from "./section-header";
 
 import SectionWrapper from "../ui/section-wrapper";
@@ -105,7 +105,7 @@ const Modall = ({ project }: { project: Project }) => {
             style={{ aspectRatio: "3/2" }}>
             <Image
               className="absolute w-full h-full top-0 left-0 hover:scale-[1.05] transition-all object-cover"
-              src={project.src}
+              src={withBasePath(project.src)}
               alt={project.title}
               width={400}
               height={267}

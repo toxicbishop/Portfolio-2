@@ -7,28 +7,28 @@ const links: Link[] = [
     thumbnail: '/assets/nav-link-previews/landing.png'
   },
   {
-    title: 'About',
-    href: '/about',
+    title: 'Education',
+    href: '/#education',
     thumbnail: '/assets/About.png'
   },
   {
     title: 'Skills',
-    href: '/skills',
+    href: '/#skills',
     thumbnail: '/assets/nav-link-previews/skills.png'
   },
   {
     title: 'Experience',
-    href: '/experience',
+    href: '/#experience',
     thumbnail: '/assets/nav-link-previews/skills.png'
   },
   {
     title: 'Projects',
-    href: '/projects',
-    thumbnail: '/assets/projects-screenshots/portfolio/projects.png'
+    href: '/#projects',
+    thumbnail: '/assets/nav-link-previews/projects.png'
   },
   {
     title: 'Contact',
-    href: '/contact',
+    href: '/#contact',
     thumbnail: '/assets/nav-link-previews/contact.png'
   }
 ];

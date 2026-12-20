@@ -7,7 +7,7 @@ import { Textarea } from "./ui/ace-textarea";
 import { cn } from "@/lib/utils";
 import { useToast } from "./ui/use-toast";
 import { Button } from "./ui/button";
-import { useRouter } from "next/navigation";
+import { config } from "@/data/config";
 
 const ContactForm = () => {
   const [fullName, setFullName] = React.useState("");
@@ -17,7 +17,6 @@ const ContactForm = () => {
   const [errors, setErrors] = React.useState<{ [key: string]: string }>({});
 
   const { toast } = useToast();
-  const router = useRouter();
 
   const validate = () => {
     const newErrors: { [key: string]: string } = {};
@@ -70,19 +69,17 @@ const ContactForm = () => {
     };
 
     try {
-      const res = await fetch("/api/send", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(sanitizedData),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Something went wrong!");
+      const subject = encodeURIComponent(
+        `Portfolio Inquiry from ${sanitizedData.fullName}`,
+      );
+      const body = encodeURIComponent(
+        `Name: ${sanitizedData.fullName}\nEmail: ${sanitizedData.email}\n\n${sanitizedData.message}`,
+      );
+      window.location.href = `mailto:${config.email}?subject=${subject}&body=${body}`;
 
       toast({
-        title: "Thank you!",
-        description: "I'll get back to you as soon as possible.",
+        title: "Opening your email client...",
+        description: `Send the pre-filled email to ${config.email}.`,
         variant: "default",
         className: cn("top-0 mx-auto flex fixed md:top-4 md:right-4"),
       });
@@ -91,10 +88,6 @@ const ContactForm = () => {
       setEmail("");
       setMessage("");
       setErrors({});
-      const timer = setTimeout(() => {
-        router.push("/");
-        clearTimeout(timer);
-      }, 1000);
     } catch (err: any) {
       toast({
         title: "Action failed",
