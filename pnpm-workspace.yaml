@@ -29,6 +29,7 @@ overrides:
   "semver@>=7.0.0 <8.0.0": ">=7.8.6"
   "minimatch@>=10.0.0": ">=11.0.8"
   glob: ">=14.0.6 <15.0.0"
+  domutils: ">=4.1.0"
 
 patchedDependencies:
   gray-matter@4.0.3: "patches/gray-matter@4.0.3.patch"
